@@ -109,7 +109,7 @@ export async function fetchMediaList(variables: Record<string, unknown> & { page
       query ($page: Int, $perPage: Int, $sort: [MediaSort], $season: MediaSeason, $seasonYear: Int, $status: MediaStatus, $genre: String, $format: MediaFormat, $search: String, $studio: [Int], $minScore: Int) {
         Page(page: $page, perPage: $perPage) {
           pageInfo { page perPage hasNextPage }
-          media(type: ANIME, sort: $sort, season: $season, seasonYear: $seasonYear, status: $status, genre: $genre, format: $format, search: $search, onList: $studio, averageScore_greater: $minScore, isAdult: false) {
+          media(type: ANIME, sort: $sort, season: $season, seasonYear: $seasonYear, status: $status, genre: $genre, format: $format, search: $search, studios: $studio, averageScore_greater: $minScore, isAdult: false) {
             ${animeFields}
           }
         }
