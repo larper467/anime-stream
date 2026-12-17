@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ANIMORA
 
-## Getting Started
+ANIMORA is a static anime discovery site built with Next.js. It uses AniList for live catalog metadata and keeps the personal library in the visitor's browser.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. Browse, search, filters, anime details, favorites, watchlist categories, recently viewed, and episode progress are implemented. The catalog requires a connection to AniList.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Authorized video sources
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+No episode streams are bundled. Playback appears only for source URLs you are authorized to distribute (or public-domain sources). Configure `NEXT_PUBLIC_LICENSED_STREAMS_JSON` at build time as a JSON object keyed by AniList media ID:
 
-## Learn More
+```json
+{
+  "123": [
+    {
+      "episode": 1,
+      "title": "Episode 1",
+      "url": "https://media.example.org/episode-1.m3u8",
+      "source": "Licensed Provider"
+    }
+  ]
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+The player supports browser-playable MP4 and HLS (`.m3u8`) URLs. These URLs are delivered to site visitors in the client bundle, so do not put credentials or private tokens in them. Confirm your provider permits browser playback and cross-origin access. Copy `.env.example` to `.env.local` for local configuration.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Publish on GitHub Pages
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This repository includes a GitHub Actions workflow for a static export. It assumes the repository path is `/anime-stream`.
 
-## Deploy on Vercel
+1. In GitHub, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
+2. Push to the `main` branch or run **Deploy ANIMORA to GitHub Pages** from the Actions tab.
+3. The site is served at `https://larper467.github.io/anime-stream/` after the workflow succeeds.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The Pages build is run with `GITHUB_PAGES=true npm run build`. GitHub Pages only hosts the static app; AniList must be reachable from visitors' browsers. GitHub Pages is not a video host.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Checks
+
+```bash
+npm run lint
+GITHUB_PAGES=true npm run build
+```
+
+Catalog metadata is provided by [AniList](https://anilist.co); anime artwork and metadata remain subject to their respective rights holders and AniList's terms.
