@@ -43,8 +43,11 @@ The Pages build is run with `GITHUB_PAGES=true npm run build`. GitHub Pages only
 ## Checks
 
 ```bash
+npm test
 npm run lint
 GITHUB_PAGES=true npm run build
 ```
+
+Browse and search request small, paginated result sets from AniList as visitors use the site. Search, genre, format, status, season, release year, studio, community score, and sort options are applied to provider queries; pagination follows AniList's `hasNextPage` signal rather than an estimated catalogue total. Metadata requests are cached in memory for up to one hour, with a bounded cache and explicit retry/error states.
 
 Catalog metadata is provided by [AniList](https://anilist.co); anime artwork and metadata remain subject to their respective rights holders and AniList's terms.

@@ -16,28 +16,27 @@ export default function SearchPage() {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!query.trim()) {
-      return;
-    }
+    if (!query.trim()) return;
     if (timer.current) clearTimeout(timer.current);
+    const controller = new AbortController();
     let cancelled = false;
     timer.current = setTimeout(async () => {
       setLoading(true);
       setError("");
       try {
-        const data = await fetchMediaList({ search: query, perPage: 12, page: 1, sort: ["SEARCH_MATCH"] });
+        const data = await fetchMediaList({ search: query.trim(), perPage: 12, page: 1, sort: ["SEARCH_MATCH"] }, { signal: controller.signal });
         if (!cancelled) {
           setSuggestions(data.media.slice(0, 6));
           setResults(data.media);
-          setError(data.error || "");
+          setError(data.error?.message || "");
         }
       } catch (cause) {
-        if (!cancelled) setError(cause instanceof Error ? cause.message : "Unable to search AniList.");
+        if (!cancelled && !controller.signal.aborted) setError(cause instanceof Error ? cause.message : "Unable to search AniList.");
       } finally {
         if (!cancelled) setLoading(false);
       }
     }, 280);
-    return () => { cancelled = true; if (timer.current) clearTimeout(timer.current); };
+    return () => { cancelled = true; controller.abort(); if (timer.current) clearTimeout(timer.current); };
   }, [query]);
 
   return (
@@ -46,7 +45,7 @@ export default function SearchPage() {
       <div className="mx-auto max-w-[1500px] px-5 py-12 md:px-8">
         <div className="relative mx-auto max-w-3xl">
           <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-zinc-500" size={21} />
-          <input autoFocus value={query} onChange={event => { setQuery(event.target.value); if (!event.target.value.trim()) { setResults([]); setSuggestions([]); setError(""); setLoading(false); } }} placeholder="Search anime..." className="h-16 w-full rounded-2xl border border-white/[0.09] bg-[#151720] pl-14 pr-5 text-lg outline-none transition focus:border-violet-500/60 focus:ring-4 focus:ring-violet-500/10" />
+          <input autoFocus value={query} onChange={event => { const value = event.target.value; setQuery(value); setResults([]); setSuggestions([]); setError(""); setLoading(Boolean(value.trim())); }} placeholder="Search anime..." className="h-16 w-full rounded-2xl border border-white/[0.09] bg-[#151720] pl-14 pr-5 text-lg outline-none transition focus:border-violet-500/60 focus:ring-4 focus:ring-violet-500/10" />
           {query.trim() && suggestions.length > 0 && (
             <div className="absolute z-20 mt-2 w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#111219] p-2 shadow-2xl">
               {suggestions.slice(0, 5).map(anime => (
