@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Play, Star } from "lucide-react";
 import { Anime, animeTitle } from "@/lib/anilist";
+import AnimePoster from "@/components/AnimePoster";
 
 export default function AnimeCard({ anime, rank }: { anime: Anime; rank?: number }) {
   return (
@@ -11,7 +12,7 @@ export default function AnimeCard({ anime, rank }: { anime: Anime; rank?: number
             #{rank}
           </span>
         ) : null}
-        <img src={anime.coverImage.extraLarge || anime.coverImage.large} alt={animeTitle(anime)} className="h-full w-full object-cover" loading="lazy" />
+        <AnimePoster src={anime.coverImage.extraLarge || anime.coverImage.large} alt={animeTitle(anime)} sizes="(max-width: 768px) 33vw, (max-width: 1280px) 16vw, 14vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
         <div className="absolute bottom-3 left-3 right-3 translate-y-2 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
           <span className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-3 text-xs font-bold text-black">

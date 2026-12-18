@@ -26,8 +26,8 @@ export default function Home() {
     ]).then(results => {
       if (!active) return;
       const failed = results.find(result => result.error);
-      if (failed?.error) setError(failed.error);
-      else setLists(results);
+      setLists(results);
+      if (failed?.error) setError(failed.error.message);
     }).catch(cause => {
       if (active) setError(cause instanceof Error ? cause.message : "Unable to load the AniList catalog.");
     });
